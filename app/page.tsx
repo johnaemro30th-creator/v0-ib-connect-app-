@@ -1,10 +1,78 @@
+"use client"
+
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { BookOpen, Users, MessageCircle, Star, ArrowRight } from "lucide-react"
+import { Input } from "@/components/ui/input"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import {
+  BookOpen,
+  Users,
+  MessageCircle,
+  Star,
+  ArrowRight,
+  Search,
+  Shield,
+  Clock,
+  FileText,
+  Send,
+  Paperclip,
+} from "lucide-react"
+import { useState } from "react"
 
 export default function LandingPage() {
+  const [searchQuery, setSearchQuery] = useState("")
+
+  const samplePeers = [
+    { name: "Sarah Chen", subjects: ["Math HL", "Physics HL"], score: "42/45", availability: "Available now" },
+    { name: "Alex Rodriguez", subjects: ["Chemistry HL", "Biology SL"], score: "40/45", availability: "Online in 2h" },
+    { name: "Emma Thompson", subjects: ["English A HL", "History HL"], score: "41/45", availability: "Available now" },
+  ]
+
+  const sampleTutors = [
+    {
+      name: "Michael Park",
+      subject: "Mathematics HL",
+      qualifications: "IB Graduate 2023",
+      rating: "4.9",
+      reviews: "127",
+      availability: "Available today",
+    },
+    {
+      name: "Lisa Wang",
+      subject: "Chemistry HL",
+      qualifications: "IB Graduate 2022",
+      rating: "4.8",
+      reviews: "89",
+      availability: "Available now",
+    },
+    {
+      name: "David Kim",
+      subject: "Physics HL",
+      qualifications: "IB Graduate 2023",
+      rating: "5.0",
+      reviews: "156",
+      availability: "Available tomorrow",
+    },
+  ]
+
+  const ibSubjects = {
+    "Group 1: Studies in Language and Literature": ["English A HL/SL", "Literature HL/SL", "Language A HL/SL"],
+    "Group 2: Language Acquisition": ["Spanish B HL/SL", "French B HL/SL", "German B HL/SL", "Mandarin B HL/SL"],
+    "Group 3: Individuals & Societies": [
+      "History HL/SL",
+      "Geography HL/SL",
+      "Economics HL/SL",
+      "Psychology HL/SL",
+      "Business Management HL/SL",
+    ],
+    "Group 4: Sciences": ["Biology HL/SL", "Chemistry HL/SL", "Physics HL/SL", "Environmental Systems HL/SL"],
+    "Group 5: Mathematics": ["Mathematics AA HL", "Mathematics AA SL", "Mathematics AI HL", "Mathematics AI SL"],
+    "Group 6: The Arts": ["Visual Arts HL/SL", "Music HL/SL", "Theatre HL/SL", "Film HL/SL"],
+    "Core Components": ["Theory of Knowledge (TOK)", "Extended Essay (EE)", "Creativity, Activity, Service (CAS)"],
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50">
       {/* Header */}
@@ -71,61 +139,291 @@ export default function LandingPage() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Users className="w-6 h-6 text-blue-600" />
-                </div>
-                <CardTitle className="text-lg">Peer-to-Peer Learning</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Learn from students who recently mastered the same concepts you're studying.
-                </CardDescription>
-              </CardContent>
-            </Card>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Card className="border-gray-200 hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardHeader className="text-center pb-4">
+                    <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <Users className="w-6 h-6 text-blue-600" />
+                    </div>
+                    <CardTitle className="text-lg">Peer-to-Peer Learning</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-center">
+                      Learn from students who recently mastered the same concepts you're studying.
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    <Users className="w-5 h-5 text-blue-600" />
+                    Peer-to-Peer Learning
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="space-y-6">
+                  <p className="text-gray-600">
+                    Connect with IB peers who have recently mastered the same topics you're struggling with. Our peer
+                    mentors understand exactly what you're going through because they've been there too.
+                  </p>
 
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <BookOpen className="w-6 h-6 text-green-600" />
-                </div>
-                <CardTitle className="text-lg">All IB Subjects</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  From Math HL to Theory of Knowledge - find help for every IB subject.
-                </CardDescription>
-              </CardContent>
-            </Card>
+                  <div className="relative">
+                    <Search className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                    <Input
+                      placeholder="Search by subject or topic..."
+                      className="pl-10"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                    />
+                  </div>
 
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <MessageCircle className="w-6 h-6 text-purple-600" />
-                </div>
-                <CardTitle className="text-lg">Real-time Chat</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  Instant messaging and file sharing to get help exactly when you need it.
-                </CardDescription>
-              </CardContent>
-            </Card>
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-900">Available Peer Mentors</h4>
+                    {samplePeers.map((peer, index) => (
+                      <Card key={index} className="border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex justify-between items-start">
+                            <div>
+                              <h5 className="font-semibold text-gray-900">{peer.name}</h5>
+                              <p className="text-sm text-gray-600">Subjects: {peer.subjects.join(", ")}</p>
+                              <p className="text-sm text-blue-600 font-medium">IB Score: {peer.score}</p>
+                            </div>
+                            <div className="text-right">
+                              <Badge variant="outline" className="text-green-600 border-green-200">
+                                {peer.availability}
+                              </Badge>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
 
-            <Card className="border-gray-200 hover:shadow-lg transition-shadow">
-              <CardHeader className="text-center pb-4">
-                <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
-                  <Star className="w-6 h-6 text-orange-600" />
+                  <Button className="w-full bg-blue-600 hover:bg-blue-700">Find a Peer Mentor</Button>
                 </div>
-                <CardTitle className="text-lg">Verified Tutors</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <CardDescription className="text-center">
-                  All tutors are verified IB students with proven academic excellence.
-                </CardDescription>
-              </CardContent>
-            </Card>
+              </DialogContent>
+            </Dialog>
+
+            <Dialog>
+              <DialogTrigger asChild>
+                <Card className="border-gray-200 hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardHeader className="text-center pb-4">
+                    <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <BookOpen className="w-6 h-6 text-green-600" />
+                    </div>
+                    <CardTitle className="text-lg">All IB Subjects</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-center">
+                      From Math HL to Theory of Knowledge - find help for every IB subject.
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="max-w-4xl max-h-[80vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    <BookOpen className="w-5 h-5 text-green-600" />
+                    All IB Subjects
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="space-y-6">
+                  <p className="text-gray-600">
+                    Get expert help across all IB subject groups. Our tutors specialize in specific subjects and
+                    understand the unique requirements of both SL and HL levels.
+                  </p>
+
+                  <div className="flex gap-2 flex-wrap">
+                    <Badge variant="outline">SL Level</Badge>
+                    <Badge variant="outline">HL Level</Badge>
+                    <Badge variant="outline">Exam Resources</Badge>
+                    <Badge variant="outline">Study Notes</Badge>
+                  </div>
+
+                  <div className="space-y-4">
+                    {Object.entries(ibSubjects).map(([group, subjects]) => (
+                      <div key={group}>
+                        <h4 className="font-semibold text-gray-900 mb-2">{group}</h4>
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
+                          {subjects.map((subject, index) => (
+                            <Card
+                              key={index}
+                              className="border-gray-200 hover:border-green-300 cursor-pointer transition-colors"
+                            >
+                              <CardContent className="p-3">
+                                <p className="text-sm text-gray-700">{subject}</p>
+                              </CardContent>
+                            </Card>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button className="w-full bg-green-600 hover:bg-green-700">Explore Subjects</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+
+            <Dialog>
+              <DialogTrigger asChild>
+                <Card className="border-gray-200 hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardHeader className="text-center pb-4">
+                    <div className="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <MessageCircle className="w-6 h-6 text-purple-600" />
+                    </div>
+                    <CardTitle className="text-lg">Real-time Chat</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-center">
+                      Instant messaging and file sharing to get help exactly when you need it.
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    <MessageCircle className="w-5 h-5 text-purple-600" />
+                    Real-time Chat
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="space-y-6">
+                  <p className="text-gray-600">
+                    Get instant help through our real-time chat system. Share files, ask questions, and collaborate with
+                    tutors and peers in both one-on-one and group conversations.
+                  </p>
+
+                  <div className="bg-gray-50 rounded-lg p-4 space-y-3">
+                    <h4 className="font-semibold text-gray-900">Chat Preview</h4>
+                    <div className="space-y-2">
+                      <div className="flex justify-start">
+                        <div className="bg-white rounded-lg p-3 max-w-xs shadow-sm">
+                          <p className="text-sm">Hi! I'm struggling with calculus derivatives. Can you help?</p>
+                          <p className="text-xs text-gray-500 mt-1">You • 2:30 PM</p>
+                        </div>
+                      </div>
+                      <div className="flex justify-end">
+                        <div className="bg-purple-600 text-white rounded-lg p-3 max-w-xs">
+                          <p className="text-sm">
+                            Of course! Let me share some notes and we can work through examples together.
+                          </p>
+                          <p className="text-xs text-purple-200 mt-1">Sarah • 2:32 PM</p>
+                        </div>
+                      </div>
+                      <div className="flex justify-end">
+                        <div className="bg-purple-600 text-white rounded-lg p-3 max-w-xs flex items-center gap-2">
+                          <FileText className="w-4 h-4" />
+                          <span className="text-sm">Calculus_Notes.pdf</span>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2 pt-2 border-t">
+                      <Input placeholder="Type your message..." className="flex-1" />
+                      <Button size="sm" variant="outline">
+                        <Paperclip className="w-4 h-4" />
+                      </Button>
+                      <Button size="sm" className="bg-purple-600 hover:bg-purple-700">
+                        <Send className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <h4 className="font-semibold text-gray-900">Features</h4>
+                    <ul className="space-y-1 text-sm text-gray-600">
+                      <li>• Instant messaging with typing indicators</li>
+                      <li>• File sharing for notes, essays, and past papers</li>
+                      <li>• One-on-one and group chat options</li>
+                      <li>• Screen sharing for live problem solving</li>
+                    </ul>
+                  </div>
+
+                  <Button className="w-full bg-purple-600 hover:bg-purple-700">Start a Chat</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
+
+            <Dialog>
+              <DialogTrigger asChild>
+                <Card className="border-gray-200 hover:shadow-lg transition-shadow cursor-pointer">
+                  <CardHeader className="text-center pb-4">
+                    <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                      <Star className="w-6 h-6 text-orange-600" />
+                    </div>
+                    <CardTitle className="text-lg">Verified Tutors</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <CardDescription className="text-center">
+                      All tutors are verified IB students with proven academic excellence.
+                    </CardDescription>
+                  </CardContent>
+                </Card>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                <DialogHeader>
+                  <DialogTitle className="flex items-center gap-2">
+                    <Star className="w-5 h-5 text-orange-600" />
+                    Verified Tutors
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="space-y-6">
+                  <p className="text-gray-600">
+                    Our tutors are verified IB graduates who scored 6 or 7 in the subjects they teach. Each tutor goes
+                    through a rigorous verification process to ensure quality education.
+                  </p>
+
+                  <div className="space-y-3">
+                    <h4 className="font-semibold text-gray-900">Featured Verified Tutors</h4>
+                    {sampleTutors.map((tutor, index) => (
+                      <Card key={index} className="border-gray-200">
+                        <CardContent className="p-4">
+                          <div className="flex justify-between items-start">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 mb-1">
+                                <h5 className="font-semibold text-gray-900">{tutor.name}</h5>
+                                <Shield className="w-4 h-4 text-green-600" />
+                              </div>
+                              <p className="text-sm text-gray-600">{tutor.subject}</p>
+                              <p className="text-sm text-gray-500">{tutor.qualifications}</p>
+                              <div className="flex items-center gap-4 mt-2">
+                                <div className="flex items-center gap-1">
+                                  <Star className="w-4 h-4 text-yellow-500 fill-current" />
+                                  <span className="text-sm font-medium">{tutor.rating}</span>
+                                  <span className="text-sm text-gray-500">({tutor.reviews} reviews)</span>
+                                </div>
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <Badge variant="outline" className="text-green-600 border-green-200 mb-2">
+                                <Clock className="w-3 h-3 mr-1" />
+                                {tutor.availability}
+                              </Badge>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+
+                  <div className="bg-orange-50 rounded-lg p-4">
+                    <h4 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                      <Shield className="w-4 h-4 text-orange-600" />
+                      Verification Process
+                    </h4>
+                    <ul className="space-y-1 text-sm text-gray-600">
+                      <li>• IB Diploma verification with subject scores</li>
+                      <li>• Academic transcript review</li>
+                      <li>• Teaching demonstration and interview</li>
+                      <li>• Background check and references</li>
+                    </ul>
+                  </div>
+
+                  <Button className="w-full bg-orange-600 hover:bg-orange-700">Browse Verified Tutors</Button>
+                </div>
+              </DialogContent>
+            </Dialog>
           </div>
         </div>
       </section>
