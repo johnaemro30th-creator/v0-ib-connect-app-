@@ -25,9 +25,9 @@ export default function LandingPage() {
   const [searchQuery, setSearchQuery] = useState("")
 
   const samplePeers = [
-    { name: "Sarah Chen", subjects: ["Math HL", "Physics HL"], score: "42/45", availability: "Available now" },
-    { name: "Alex Rodriguez", subjects: ["Chemistry HL", "Biology SL"], score: "40/45", availability: "Online in 2h" },
-    { name: "Emma Thompson", subjects: ["English A HL", "History HL"], score: "41/45", availability: "Available now" },
+    { name: "Sarah Chen", subjects: ["Math HL", "Physics HL"], grade: "DP2", availability: "Available now" },
+    { name: "Alex Rodriguez", subjects: ["Chemistry HL", "Biology SL"], grade: "DP1", availability: "Online in 2h" },
+    { name: "Emma Thompson", subjects: ["English A HL", "History HL"], grade: "DP2", availability: "Available now" },
   ]
 
   const sampleTutors = [
@@ -38,6 +38,7 @@ export default function LandingPage() {
       rating: "4.9",
       reviews: "127",
       availability: "Available today",
+      verified: true,
     },
     {
       name: "Lisa Wang",
@@ -46,6 +47,7 @@ export default function LandingPage() {
       rating: "4.8",
       reviews: "89",
       availability: "Available now",
+      verified: true,
     },
     {
       name: "David Kim",
@@ -54,6 +56,7 @@ export default function LandingPage() {
       rating: "5.0",
       reviews: "156",
       availability: "Available tomorrow",
+      verified: true,
     },
   ]
 
@@ -187,7 +190,7 @@ export default function LandingPage() {
                             <div>
                               <h5 className="font-semibold text-gray-900">{peer.name}</h5>
                               <p className="text-sm text-gray-600">Subjects: {peer.subjects.join(", ")}</p>
-                              <p className="text-sm text-blue-600 font-medium">IB Score: {peer.score}</p>
+                              <p className="text-sm text-blue-600 font-medium">Grade: {peer.grade}</p>
                             </div>
                             <div className="text-right">
                               <Badge variant="outline" className="text-green-600 border-green-200">
@@ -200,7 +203,15 @@ export default function LandingPage() {
                     ))}
                   </div>
 
-                  <Button className="w-full bg-blue-600 hover:bg-blue-700">Find a Peer Mentor</Button>
+                  <Button
+                    className="w-full bg-blue-600 hover:bg-blue-700"
+                    onClick={() => {
+                      // Placeholder for peer mentor search functionality
+                      alert("No available peer mentors at this time.")
+                    }}
+                  >
+                    Find a Peer Mentor
+                  </Button>
                 </div>
               </DialogContent>
             </Dialog>
@@ -261,7 +272,15 @@ export default function LandingPage() {
                     ))}
                   </div>
 
-                  <Button className="w-full bg-green-600 hover:bg-green-700">Explore Subjects</Button>
+                  <Button
+                    className="w-full bg-green-600 hover:bg-green-700"
+                    onClick={() => {
+                      // Placeholder for subjects exploration
+                      alert("No additional subjects available.")
+                    }}
+                  >
+                    Explore Subjects
+                  </Button>
                 </div>
               </DialogContent>
             </Dialog>
@@ -340,7 +359,15 @@ export default function LandingPage() {
                     </ul>
                   </div>
 
-                  <Button className="w-full bg-purple-600 hover:bg-purple-700">Start a Chat</Button>
+                  <Button
+                    className="w-full bg-purple-600 hover:bg-purple-700"
+                    onClick={() => {
+                      // Placeholder for chat functionality
+                      alert("No available chats.")
+                    }}
+                  >
+                    Start a Chat
+                  </Button>
                 </div>
               </DialogContent>
             </Dialog>
@@ -420,7 +447,15 @@ export default function LandingPage() {
                     </ul>
                   </div>
 
-                  <Button className="w-full bg-orange-600 hover:bg-orange-700">Browse Verified Tutors</Button>
+                  <Button
+                    className="w-full bg-orange-600 hover:bg-orange-700"
+                    onClick={() => {
+                      // Placeholder for verified tutors
+                      alert("No verified tutors yet.")
+                    }}
+                  >
+                    Browse Verified Tutors
+                  </Button>
                 </div>
               </DialogContent>
             </Dialog>

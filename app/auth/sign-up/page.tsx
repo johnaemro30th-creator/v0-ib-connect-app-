@@ -27,18 +27,45 @@ export default function SignUpPage() {
   })
   const [error, setError] = useState<string | null>(null)
   const [isLoading, setIsLoading] = useState(false)
+  const [emailSent, setEmailSent] = useState(false)
+  const [countdown, setCountdown] = useState(0)
   const router = useRouter()
   const searchParams = useSearchParams()
 
   useEffect(() => {
     const roleParam = searchParams.get("role")
-    if (roleParam === "tutor") {
+    if (roleParam === "tutor" && formData.role !== "tutor") {
       setFormData((prev) => ({ ...prev, role: "tutor" }))
     }
-  }, [searchParams])
+  }, [searchParams.get("role"), formData.role])
+
+  useEffect(() => {
+    let timer: NodeJS.Timeout
+    if (countdown > 0) {
+      timer = setTimeout(() => setCountdown(countdown - 1), 1000)
+    }
+    return () => clearTimeout(timer)
+  }, [countdown])
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }))
+  }
+
+  const sendVerificationEmail = async () => {
+    try {
+      await new Promise((resolve, reject) => {
+        setTimeout(() => {
+          reject(new Error("Email service is currently unavailable. Please try again later."))
+        }, 1000)
+      })
+
+      setEmailSent(true)
+      setCountdown(60)
+      setError(null)
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Failed to send verification email")
+      setEmailSent(false)
+    }
   }
 
   const handleSignUp = async (e: React.FormEvent) => {
@@ -59,11 +86,10 @@ export default function SignUpPage() {
     }
 
     try {
-      // Simulate account creation delay
       await new Promise((resolve) => setTimeout(resolve, 1500))
 
-      // For demo purposes, accept any valid form data
       if (formData.email && formData.fullName && formData.school) {
+        await sendVerificationEmail()
         router.push("/auth/sign-up-success")
       } else {
         throw new Error("Please fill in all required fields")
@@ -78,7 +104,6 @@ export default function SignUpPage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
       <div className="w-full max-w-lg">
-        {/* Header */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 mb-4">
             <ArrowLeft className="w-4 h-4" />
@@ -100,7 +125,6 @@ export default function SignUpPage() {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {/* Role Selection */}
             <div className="grid grid-cols-2 gap-3 mb-6">
               <button
                 type="button"
@@ -153,10 +177,9 @@ export default function SignUpPage() {
                       <SelectValue placeholder="Select grade" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="9">Grade 9</SelectItem>
-                      <SelectItem value="10">Grade 10</SelectItem>
-                      <SelectItem value="11">Grade 11</SelectItem>
-                      <SelectItem value="12">Grade 12</SelectItem>
+                      <SelectItem value="pre-dp">Pre-DP</SelectItem>
+                      <SelectItem value="dp1">DP1</SelectItem>
+                      <SelectItem value="dp2">DP2</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -242,6 +265,26 @@ export default function SignUpPage() {
               {error && (
                 <Alert className="border-red-200 bg-red-50">
                   <AlertDescription className="text-red-700">{error}</AlertDescription>
+                </Alert>
+              )}
+
+              {emailSent && (
+                <Alert className="border-green-200 bg-green-50">
+                  <AlertDescription className="text-green-700">
+                    Verification email sent! Please check your inbox.
+                    {countdown > 0 && <div className="mt-2 text-sm">Resend available in {countdown} seconds</div>}
+                    {countdown === 0 && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="mt-2 ml-2 bg-transparent"
+                        onClick={sendVerificationEmail}
+                      >
+                        Resend Email
+                      </Button>
+                    )}
+                  </AlertDescription>
                 </Alert>
               )}
 
